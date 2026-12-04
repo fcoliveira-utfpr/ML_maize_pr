@@ -1,0 +1,87 @@
+﻿modelo,grupo,parametro,valor,unidade,descricao,arquivo_codigo
+todos,clima,fonte,"BR-DWGD v3.2.4 (Xavier et al., 2022), grade 0.1°, Google Earth Engine projects/ee-alexandrexavier/assets/BR-DWGD",,clima diário extraído na sede de cada município,01_clima_xavier.ipynb; dados/xavier_diario_pr.parquet
+todos,clima,periodo,1998-12-01 a 2025-12-31,,período do clima diário,01_clima_xavier.ipynb
+todos,clima,variaveis,"pr, Tmax, Tmin, RH, Rs, u2, ET (ETo Penman-Monteith FAO-56)",mm; °C; %; MJ m-2 d-1; m s-1; mm,variáveis diárias usadas,01_clima_xavier.ipynb
+todos,solo,AWC (dta_mm_m),"média do mapa de AWC da ANA na lavoura temporária (MapBiomas col. 10, 2024)",mm m-1,capacidade de água disponível do município,01b_solo_awc.ipynb; dados/municipios_pr.csv
+todos,solo,granulometria,"MapBiomas Soil coleção 3, argila e areia em 10 camadas de 10 cm (0-100 cm)",%,"usada no perfil de APSIM, AquaCrop e DSSAT",01b_solo_awc.ipynb; dados/solo_camadas_pr.csv
+todos,manejo,safras simuladas,1999-2025,ano,semeadura repetida todo ano na mesma data,
+MZA-FAO,geral,implementação,"agrometeorologiapy 0.3.0 (balanço hídrico da cultura, PPf e PA)",,"modelo da Zona Agroecológica (Doorenbos & Kassam, 1979) em passo diário",modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,manejo,datas de semeadura,"05, 15 e 25 de jan, fev e mar (9 datas)",,,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,manejo,municípios,399,,todos os municípios do PR,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,fenologia,TB,10.0,°C,temperatura base,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,fenologia,CT,1450.0,°C d,soma térmica semeadura-maturidade fisiológica (cenários 1350 e 1550),modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,fenologia,graus-dia,regra de agrometeorologiapy.data_maturacao_fisiologica (método do triângulo quando Tmin < TB),,,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,fenologia,JANELA_MAX,300,dias,sem atingir CT o ciclo é incompleto e PA = 0,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,Kc,fração estádio Kc inicial,0.17,fração de CT,estádios FAO-56,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,Kc,fração estádio Kc desenvolvimento,0.28,fração de CT,estádios FAO-56,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,Kc,fração estádio Kc médio,0.33,fração de CT,estádios FAO-56,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,Kc,fração estádio Kc final,0.22,fração de CT,estádios FAO-56,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,Kc,Kc ini / med / fin,0.3 / 1.2 / 0.6,,Kc aplicado à ETo do BR-DWGD,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,ky,fase estabelecimento,0.15,fração de CT,período de Doorenbos & Kassam; ky = 0.4,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,ky,fase vegetativo,0.3,fração de CT,período de Doorenbos & Kassam; ky = 0.4,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,ky,fase floracao,0.12,fração de CT,período de Doorenbos & Kassam; ky = 1.5,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,ky,fase enchimento,0.3,fração de CT,período de Doorenbos & Kassam; ky = 0.5,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,ky,fase maturacao,0.13,fração de CT,período de Doorenbos & Kassam; ky = 0.2,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,raiz,Z_INI,0.1,m,profundidade efetiva na semeadura,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,raiz,Z_MAX,0.4,m,atingida no fim da fase vegetativa (cenários 0.60 e 0.80),modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,balanço hídrico,CAD,z(t) x dta_mm_m,mm,capacidade de água disponível que cresce com a raiz,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,balanço hídrico,SPINUP,30,dias,balanço antes da semeadura com Kc inicial e raiz inicial (palhada),modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,PPf,rota,C4,,produtividade potencial (AEZ-FAO),modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,PPf,IAF,5.0,m2 m-2,índice de área foliar máximo,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,PPf,Cc,0.4,,índice de colheita,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,PPf,umidade,13.0,%,umidade dos grãos,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,indicadores,geada,Tmin <= 2,°C,dias de geada por fase,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,indicadores,calor,Tmax >= 35,°C,dias de calor por fase,modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,indicadores,extremos (revisão),seca: maior sequência chuva < 5 mm; frio: graus-dia abaixo de Tmin 8 °C; calor: graus-dia acima de Tmax 32 °C,,"índices por fase testados (Wang et al., 2027)",modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,critérios ZARC,fase I,1-20,dias após semeadura,"ciclo de referência de 100 dias, Portaria SPA/MAPA 329/2026, Grupo I",modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,critérios ZARC,fase II,21-50,dias após semeadura,"ciclo de referência de 100 dias, Portaria SPA/MAPA 329/2026, Grupo I",modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,critérios ZARC,fase III,51-80,dias após semeadura,"ciclo de referência de 100 dias, Portaria SPA/MAPA 329/2026, Grupo I",modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+MZA-FAO,critérios ZARC,fase IV,81-100,dias após semeadura,"ciclo de referência de 100 dias, Portaria SPA/MAPA 329/2026, Grupo I",modelo_mza.py; 02_simulacao_mza.ipynb; revisao_agsy/rodar_mza.py
+APSIM NG,geral,implementação,"APSIM Next Generation (Models.dll via dotnet), exemplo oficial Examples/Maize.apsimx, sem calibração",,simulação contínua por município e data,modelo_apsim.py; 02b_simulacao_apsim.ipynb
+APSIM NG,manejo,datas de semeadura,"05, 15 e 25 de jan, fev e mar (9 datas)",,"regra de semeadura com StartDate = EndDate, MinESW = -1, MinRain = -1",modelo_apsim.py; 02b_simulacao_apsim.ipynb
+APSIM NG,manejo,municípios,399,,,modelo_apsim.py; 02b_simulacao_apsim.ipynb
+APSIM NG,manejo,período,1998-12-01 a 2025-12-31,,,modelo_apsim.py; 02b_simulacao_apsim.ipynb
+APSIM NG,manejo,cultivar,A_100,,"genérica, maturidade relativa 100 d, sem fotoperíodo",modelo_apsim.py; 02b_simulacao_apsim.ipynb
+APSIM NG,manejo,população,6.0,plantas m-2,,modelo_apsim.py; 02b_simulacao_apsim.ipynb
+APSIM NG,manejo,N na semeadura,200.0,kg N ha-1,N não limitante,modelo_apsim.py; 02b_simulacao_apsim.ipynb
+APSIM NG,solo,espessura das camadas,150; 150; 300; 300; 300; 300; 300,mm,"7 camadas, 0-1800 mm",modelo_apsim.py; 02b_simulacao_apsim.ipynb
+APSIM NG,solo,camadas MapBiomas por camada,1; 2; 3+4+5; 6+7+8; 9+10; 10; 10,,camadas de 10 cm do MapBiomas Soil médias em cada camada (abaixo de 100 cm repete a camada 10),modelo_apsim.py; 02b_simulacao_apsim.ipynb
+APSIM NG,solo,KL,0.08; 0.08; 0.08; 0.06; 0.06; 0.04; 0.03,d-1,extração de água pela raiz,modelo_apsim.py; 02b_simulacao_apsim.ipynb
+APSIM NG,solo,matéria orgânica,2.5; 2.0; 1.5; 1.0; 0.8; 0.6; 0.5,%,suposição: Latossolo cultivado típico,modelo_apsim.py; 02b_simulacao_apsim.ipynb
+APSIM NG,solo,"LL15, DUL, SAT, KS",Saxton & Rawls (2006); DUL - LL15 escalado para a AWC municipal; SAT >= DUL + 0.03; BD = (1 - SAT) x 2.65; AirDry camada 1 = 0.5 x LL15,,ver solo_perfil_municipio.csv,modelo_apsim.py; 02b_simulacao_apsim.ipynb
+APSIM NG,solo,água inicial,DUL (capacidade de campo) em 1998-12-01,,,modelo_apsim.py; 02b_simulacao_apsim.ipynb
+APSIM NG,clima,arquivo .met,radn = Rs; maxt; mint; rain; vp = RH x es(Tmed); wind = u2; tav e amp do período,,ver entradas_municipio.csv,modelo_apsim.py; 02b_simulacao_apsim.ipynb
+APSIM NG,saídas,estádios por período,veg: 3-6; flor: 6-8; ench: 8-10,estádio APSIM,ap_estresse_* = soma de (1 - Fw); ap_tmin_* = menor Tmin,modelo_apsim.py; 02b_simulacao_apsim.ipynb
+AquaCrop,geral,implementação,"AquaCrop-OSPy (pacote aquacrop), sem calibração",,,modelo_aquacrop.py; 02c_simulacao_aquacrop.ipynb; rodar_lote.py
+AquaCrop,manejo,datas de semeadura,"15/01, 05/02, 25/02, 15/03 (4 datas)",,,modelo_aquacrop.py; 02c_simulacao_aquacrop.ipynb; rodar_lote.py
+AquaCrop,manejo,municípios,373,,municípios com registros de produtividade,modelo_aquacrop.py; 02c_simulacao_aquacrop.ipynb; rodar_lote.py
+AquaCrop,manejo,período,1999/01/01 a 2025/12/31,,,modelo_aquacrop.py; 02c_simulacao_aquacrop.ipynb; rodar_lote.py
+AquaCrop,cultura,cultura,MaizeGDD,,parâmetros padrão do pacote (fenologia por graus-dia),modelo_aquacrop.py; 02c_simulacao_aquacrop.ipynb; rodar_lote.py
+AquaCrop,solo,perfil,"mesmas LL15 (thWP), DUL (thFC), SAT (thS) e KS do APSIM; penetrability = 100",,ver solo_perfil_municipio.csv,modelo_aquacrop.py; 02c_simulacao_aquacrop.ipynb; rodar_lote.py
+AquaCrop,solo,dz,18 compartimentos de 0.1,m,,modelo_aquacrop.py; 02c_simulacao_aquacrop.ipynb; rodar_lote.py
+AquaCrop,solo,CN,72,,número da curva,modelo_aquacrop.py; 02c_simulacao_aquacrop.ipynb; rodar_lote.py
+AquaCrop,solo,REW,9,mm,água facilmente evaporável,modelo_aquacrop.py; 02c_simulacao_aquacrop.ipynb; rodar_lote.py
+AquaCrop,solo,água inicial,70,% da água disponível,,modelo_aquacrop.py; 02c_simulacao_aquacrop.ipynb; rodar_lote.py
+AquaCrop,clima,ETo,"ET do BR-DWGD (Penman-Monteith), mínimo 0.1 mm",mm,,modelo_aquacrop.py; 02c_simulacao_aquacrop.ipynb; rodar_lote.py
+AquaCrop,saídas,períodos,veg: GDD < HIstart; flor: HIstart a HIstart + Flowering; ench: depois,°C d,aq_estresse_* = soma de (1 - Tr/TrPot),modelo_aquacrop.py; 02c_simulacao_aquacrop.ipynb; rodar_lote.py
+DSSAT,geral,implementação,"DSSAT CSM-CERES-Maize 4.8 (dssat-csm-os compilado) via DSSATTools, modo sazonal, sem calibração",,,modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+DSSAT,manejo,datas de semeadura,"15/01, 05/02, 25/02, 15/03 (4 datas)",,,modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+DSSAT,manejo,municípios,373,,,modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+DSSAT,manejo,safras,27 (1999-2025),,início da simulação 30 dias antes da semeadura,modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+DSSAT,manejo,cultivar,990003,,SHORT SEASON genérica (MZCER048.CUL),modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+DSSAT,manejo,população,6.0,plantas m-2,PPOP = PPOE; espaçamento 50 cm; profundidade 5 cm,modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+DSSAT,manejo,N na semeadura,200,kg N ha-1,FE005 (ureia) incorporado (AP002) a 5 cm,modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+DSSAT,manejo,opções,água e N simulados; sem fixação; ETo FAO-56 (evapo = F); sem irrigação; colheita na maturidade,,,modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+DSSAT,condições iniciais,água inicial,LL15 + 0.7 x (DUL - LL15),,,modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+DSSAT,condições iniciais,palhada,"soja, 3000 kg ha-1, 0.8% N",,,modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+DSSAT,condições iniciais,NH4 / NO3,0.5 / 2.0,mg kg-1,,modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+DSSAT,solo,perfil,"LL15, DUL, SAT, BD, KS do APSIM; SLOC = MO/1.724; SLNI = SLOC/12; pH 5.5; SRGF = 1 até 15 cm e exp(-0.02 z) abaixo",,ver solo_perfil_municipio.csv,modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+DSSAT,solo,superfície,albedo 0.13; SLU1 6; drenagem 0.60; runoff (CN) 73; SLNF 1; SLPF 1,,,modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+DSSAT,clima,estação,srad = Rs; tmax; tmin; rain; dewp de RH (<= Tmin + 2); wind = u2 x 86.4 km d-1; refht = wndht = 2 m,,,modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+DSSAT,saídas,períodos,veg: semeadura a antese - 10 d; flor: antese ± 10 d; ench: antese + 10 d à maturidade,,ds_estresse_* = soma de WSPD,modelo_dssat.py; 02d_simulacao_dssat.ipynb; rodar_lote.py
+MZA-FAO (cenários),sensibilidade,CT1350,{'ct': 1350.0},,cenário de sensibilidade (SENS=<nome>),sensibilidade.py; 06_sensibilidade.ipynb
+MZA-FAO (cenários),sensibilidade,CT1550,{'ct': 1550.0},,cenário de sensibilidade (SENS=<nome>),sensibilidade.py; 06_sensibilidade.ipynb
+MZA-FAO (cenários),sensibilidade,Z060,{'z_max': 0.6},,cenário de sensibilidade (SENS=<nome>),sensibilidade.py; 06_sensibilidade.ipynb
+MZA-FAO (cenários),sensibilidade,Z080,{'z_max': 0.8},,cenário de sensibilidade (SENS=<nome>),sensibilidade.py; 06_sensibilidade.ipynb
+MZA-FAO (cenários),sensibilidade,janela_cedo,"{'pesos_janela': {'15/01': 0.4, '05/02': 0.3, '25/02': 0.2, '15/03': 0.1}}",,cenário de sensibilidade (SENS=<nome>),sensibilidade.py; 06_sensibilidade.ipynb
+MZA-FAO (cenários),sensibilidade,janela_7datas,"{'pesos_janela': {'15/01': 1.0, '25/01': 1.0, '05/02': 1.0, '15/02': 1.0, '25/02': 1.0, '05/03': 1.0, '15/03': 1.0}}",,cenário de sensibilidade (SENS=<nome>),sensibilidade.py; 06_sensibilidade.ipynb
